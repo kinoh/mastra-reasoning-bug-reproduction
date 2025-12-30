@@ -42,7 +42,8 @@ const run = async () => {
     },
   });
 
-  console.log('first response', firstResponse);
+  console.log('first response');
+  console.dir(firstResponse, { depth: null });
 
   try {
     const secondResponse = await agent.generate(buildMessage(secondInput), {
@@ -52,7 +53,8 @@ const run = async () => {
         options: { lastMessages: 20 },
       },
     });
-    console.log('second response', secondResponse);
+    console.log('second response');
+    console.dir(secondResponse, { depth: null });
   } catch (err) {
     if (err instanceof Error) {
       console.error('second error', err.message);
